@@ -90,3 +90,17 @@
    * npm run dev
 3. start apache server for frontend
    * php artisan serve
+
+## Running frontend with Docker Compose
+1. go to workspace root
+   * cd ..
+2. start frontend container
+   * docker compose up --build
+3. open frontend in browser
+   * Laravel app: http://localhost:8001
+   * Vite dev server: http://localhost:5173
+
+### Notes
+* `compose.yml` runs only the `pb-frontend` service.
+* Frontend expects backend API on `http://host.docker.internal:8000/api`.
+* If backend is running elsewhere, change `VITE_API_BASE_URL` in `compose.yml`.
